@@ -1,0 +1,12 @@
+DETRÁS DEL FILTRO - app instalable
+
+1) Sube TODOS los archivos de esta carpeta (sin meterlos en otra carpeta) a un alojamiento con https:
+   - GitHub Pages: crea un repositorio, sube los archivos y activa Pages (Settings > Pages).
+   - Netlify: entra en app.netlify.com/drop y arrastra la carpeta.
+2) Abre el enlace en el móvil.
+   - iPhone (Safari): Compartir > Añadir a pantalla de inicio.
+   - Android (Chrome): menú de tres puntos > Instalar aplicación.
+3) La primera vez necesita internet. Después funciona sin conexión.
+
+Si cambias algo en index.html, sube también sw.js con el número de versión cambiado
+(const V="ddf-v1" > "ddf-v2") para que los móviles descarguen la versión nueva.

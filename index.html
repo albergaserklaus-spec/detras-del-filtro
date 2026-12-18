@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16213A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Detrás del filtro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Detrás del filtro</title>
+<style>
+:root{--bg:#F1F3F6;--surface:#FFFFFF;--ink:#16213A;--muted:#55607A;--line:#D5DAE3;--accent:#E83F74;--accent-ink:#FFFFFF;--calm:#1F7A8C;--calm-bg:#DDF0F3;--glass:rgba(255,255,255,.55);--glass-line:rgba(255,255,255,.75);--shadow:0 12px 32px rgba(22,33,58,.16);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(30,42,70,.5);--glass-line:rgba(255,255,255,.14);--shadow:0 12px 32px rgba(0,0,0,.4);--bg:#0F1626;--surface:#18223A;--ink:#EEF1F7;--muted:#A5AFC6;--line:#2C3956;--accent:#FF6B97;--accent-ink:#1A0A12;--calm:#6CCBDB;--calm-bg:#163A44;color-scheme:dark}}
+:root[data-theme="dark"]{--glass:rgba(30,42,70,.5);--glass-line:rgba(255,255,255,.14);--shadow:0 12px 32px rgba(0,0,0,.4);--bg:#0F1626;--surface:#18223A;--ink:#EEF1F7;--muted:#A5AFC6;--line:#2C3956;--accent:#FF6B97;--accent-ink:#1A0A12;--calm:#6CCBDB;--calm-bg:#163A44;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 18px 72px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav a{color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:99px;white-space:nowrap;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--surface);color:var(--ink);outline:2px solid var(--accent)}
+h1{font-size:clamp(40px,10vw,64px);line-height:1;font-weight:800;margin:28px 0 12px;letter-spacing:-.03em}
+h2{font-size:28px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em}
+section{margin-top:56px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 18px;font-weight:600;background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
+input[type=text],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack>*+*{margin-top:12px}
+/* comparador */
+.cmp{position:relative;aspect-ratio:5/6;max-width:380px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#cfd6e2;user-select:none}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+#fil{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.tag{position:absolute;top:10px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(15,22,38,.78);color:#fff}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.clues{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.clues li{background:var(--calm-bg);border-radius:12px;padding:10px 14px}
+/* reto */
+.reto{font-size:24px;line-height:1.3;font-weight:600;margin:0 0 14px}
+.streak{color:var(--muted)}
+.done{background:var(--calm);color:#fff}
+progress{width:100%;height:14px;accent-color:var(--accent)}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li.off span{text-decoration:line-through;color:var(--muted)}
+.list span{flex:1}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;list-style:none}
+details p{color:var(--muted);margin:8px 0 0}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+footer{margin-top:64px;color:var(--muted);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blobs i{animation:none!important}.prg{transition:none!important}}
+body{background:radial-gradient(1100px 700px at 90% -10%,var(--calm-bg),transparent 60%),radial-gradient(900px 600px at -10% 45%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),var(--bg)}
+.blobs{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blobs i{position:absolute;display:block}
+.blobs i:nth-child(1){width:300px;height:300px;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;background:linear-gradient(135deg,var(--accent),#FFB36B);top:6%;right:-90px;opacity:.55;animation:drift 24s ease-in-out infinite alternate}
+.blobs i:nth-child(2){width:220px;height:220px;border-radius:30%;transform:rotate(24deg);background:linear-gradient(160deg,var(--calm),#7C8CFF);top:46%;left:-80px;opacity:.5}
+.blobs i:nth-child(3){width:180px;height:180px;border-radius:50%;border:26px solid var(--accent);bottom:8%;right:6%;opacity:.35}
+.blobs i:nth-child(4){width:120px;height:120px;border-radius:50% 50% 0 50%;background:var(--calm);bottom:30%;left:12%;opacity:.35}
+@keyframes drift{to{transform:translate(-30px,40px) rotate(14deg)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:1}
+nav{margin:10px 12px 0;border:1px solid var(--glass-line);border-radius:99px;background:var(--glass);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:var(--shadow)}
+h1{background:linear-gradient(100deg,var(--ink) 35%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{display:flex;align-items:center;gap:12px}
+h2::before{content:"";flex:none;width:22px;height:22px;border-radius:50% 8px 50% 8px;background:linear-gradient(135deg,var(--accent),var(--calm));box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.card{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--glass-line);border-radius:30px 10px 30px 10px;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.55)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent);pointer-events:none}
+.card>*{position:relative}
+.grid .card:nth-child(even){border-radius:10px 30px 10px 30px}
+button{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#7C3AED));box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s}
+button:active{transform:translateY(1px) scale(.98)}
+button.ghost{background:var(--glass);box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+button.done{background:var(--calm)}
+input[type=text],input[type=number]{background:var(--glass);border-color:var(--glass-line);backdrop-filter:blur(6px);box-shadow:inset 0 2px 5px rgba(0,0,0,.1)}
+.cmp{border-radius:44px 44px 44px 120px;box-shadow:0 30px 60px rgba(22,33,58,.35),0 0 0 8px var(--glass)}
+.bar::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:rgba(255,255,255,.3);backdrop-filter:blur(6px);border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.tag{backdrop-filter:blur(8px);background:rgba(15,22,38,.6);border:1px solid rgba(255,255,255,.4)}
+.clues li{background:var(--glass);border:1px solid var(--glass-line);border-left:6px solid var(--calm);border-radius:20px 6px 20px 6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.timer{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ringwrap{position:relative;width:176px;height:176px;margin:0 auto}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+.trk,.prg{fill:none;stroke-width:10}
+.trk{stroke:var(--line)}
+.prg{stroke:var(--calm);stroke-linecap:round;transition:stroke-dashoffset .8s}
+.prg.over{stroke:var(--accent)}
+#tdisp{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:27px;font-variant-numeric:tabular-nums}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp:not(.has) img,.cmp:not(.has) .bar,.cmp:not(.has) .tag,.cmp:not(.has) input[type=range]{display:none}
+.cmp.has .drop{display:none}
+.drop{position:absolute;inset:0;display:grid;place-content:center;gap:4px;text-align:center;cursor:pointer;background:var(--glass);font-size:19px}
+.drop span{color:var(--muted);font-size:15px}
+.btnl{cursor:pointer;border-radius:12px;padding:10px 18px;font-weight:600;background:var(--glass);border:1px solid var(--glass-line);display:inline-block}
+.cmp{background:var(--surface)}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.cmp input[type=range]{touch-action:pan-y}
+#fs,#fb,#fc{height:32px;accent-color:var(--accent)}
+@media(max-width:640px){
+body{font-size:16px}
+main{padding:12px 14px 56px}
+nav{margin:8px 8px 0;padding:6px 8px}
+nav a{padding:11px 14px}
+h1{margin:20px 0 10px}
+section{margin-top:40px}
+h2{font-size:24px}
+.card{padding:16px;border-radius:24px 8px 24px 8px}
+.grid .card:nth-child(even){border-radius:8px 24px 8px 24px}
+button,.btnl{min-height:46px}
+input[type=text],input[type=number]{min-height:46px;font-size:16px}
+.cmp{max-width:100%;border-radius:32px 32px 32px 80px}
+.ringwrap{width:150px;height:150px}
+#tdisp{font-size:23px}
+.reto{font-size:21px}
+.blobs i:nth-child(1){width:200px;height:200px}
+.blobs i:nth-child(3){width:120px;height:120px;border-width:18px}
+.card,.clues li{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.grain{display:none}
+.list li{flex-wrap:wrap}
+.row label{flex:1 1 140px}
+}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<nav aria-label="Secciones"><a href="#hoy">Reto de hoy</a><a href="#filtros">Antes y después</a><a href="#habitos">Hábitos</a><a href="#videos">Vídeos</a><a href="#talleres">Talleres</a></nav>
+<main>
+<h1>Detrás del filtro</h1>
+<p class="lead">Lo que ves en redes casi nunca es la foto completa. Esta app te ayuda a reconocer las ediciones, a compararte menos y a cuidar tus hábitos, con un reto cada día.</p>
+
+<section id="hoy">
+<h2>Reto de hoy</h2>
+<p class="lead">Un reto pequeño al día. Cuando lo hagas, márcalo y suma racha.</p>
+<div class="card">
+<p class="reto" id="reto"></p>
+<div class="row"><button id="hecho">Marcar como hecho</button><span class="streak" id="racha"></span></div>
+</div>
+</section>
+
+<section id="filtros">
+<h2>Antes y después</h2>
+<p class="lead">Sube una foto, sube el filtro con los controles y arrastra sobre la imagen para comparar el antes y el después.</p>
+<div class="cmp" id="cmp" style="--p:50%">
+<img id="im0" alt="Foto original"><img id="fil" alt="Foto con filtro">
+<div class="bar"></div><span class="tag" style="left:10px">Con filtro</span><span class="tag" style="right:10px">Sin filtro</span>
+<input type="range" min="0" max="100" value="50" id="rng" aria-label="Comparar con y sin filtro">
+<label class="drop" for="file"><b>Sube una foto</b><span>No sale de tu dispositivo</span></label>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="card stack" style="margin-top:22px"><div class="row"><label for="file" class="btnl">Elegir otra foto</label></div>
+<div class="row"><label for="fs" style="width:110px">Suavizado</label><input type="range" id="fs" min="0" max="100" value="55" style="flex:1"></div>
+<div class="row"><label for="fb" style="width:110px">Brillo</label><input type="range" id="fb" min="100" max="150" value="118" style="flex:1"></div>
+<div class="row"><label for="fc" style="width:110px">Color</label><input type="range" id="fc" min="100" max="220" value="145" style="flex:1"></div></div>
+<ul class="clues">
+<li><b>Piel sin poros.</b> Si parece plástico, hay suavizado.</li>
+<li><b>Ojos y labios más grandes.</b> Compara su tamaño con el resto de la cara.</li>
+<li><b>Fondos que se doblan.</b> Líneas torcidas junto al cuerpo delatan el retoque.</li>
+<li><b>Luz perfecta siempre.</b> Casi nadie vive en luz dorada todo el día.</li>
+</ul>
+</section>
+
+<section id="habitos">
+<h2>Hábitos sanos</h2>
+<p class="lead">Tres prácticas pequeñas para sentirte mejor con lo que ves.</p>
+<div class="grid">
+<div class="card stack"><h3 style="margin:0">Limitar el tiempo de uso</h3>
+<p class="streak" style="margin:0">Pulsa Iniciar al abrir una red social y Pausar al cerrarla.</p>
+<div class="timer"><div class="ringwrap"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle id="ring" class="prg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div id="tdisp" role="timer">00:00:00</div></div>
+<div class="stack" style="flex:1;min-width:190px"><div class="row"><label for="lim">Límite diario (min)</label><input id="lim" type="number" min="10" max="600" value="90" style="width:90px"></div><div class="row"><button id="tgo" type="button">Iniciar</button><button id="treset" type="button" class="ghost">Reiniciar</button></div><p id="tmsg" class="streak" style="margin:0"></p></div></div></div>
+
+<div class="card stack"><h3 style="margin:0">Dejar de seguir cuentas que sientan mal</h3>
+<p class="streak" style="margin:0">Apunta cuentas que te hacen compararte. Cuando dejes de seguirlas, táchalas.</p>
+<form onsubmit="return false" class="row" style="flex-wrap:nowrap"><input type="text" id="cuenta" placeholder="@cuenta" aria-label="Nombre de la cuenta"><button id="addC" type="button">Añadir</button></form>
+<ul class="list" id="cuentas"></ul></div>
+
+<div class="card stack"><h3 style="margin:0">Valorar lo que sí tengo</h3>
+<p class="streak" style="margin:0">Escribe una cosa buena de hoy.</p>
+<form onsubmit="return false" class="row" style="flex-wrap:nowrap"><input type="text" id="grat" placeholder="Hoy valoro…" aria-label="Algo que valoras hoy"><button id="addG" type="button">Guardar</button></form>
+<ul class="list" id="gratis"></ul></div>
+</div>
+</section>
+
+<section id="videos">
+<h2>Vídeos cortos</h2>
+<p class="lead">Piezas de 30 a 60 segundos para compartir. Abre cada una para ver su guion.</p>
+<div class="card">
+<details><summary>Un día, dos fotos (45 s)</summary><p>Una persona publica su foto “perfecta” y, justo después, muestra los 14 intentos descartados, la luz y el retoque. Cierra con: “Lo que ves es una de quince”.</p></details>
+<details><summary>Filtro en vivo (30 s)</summary><p>Plano fijo. Se activa y se desactiva un filtro mientras alguien habla con normalidad. Pregunta final: ¿a quién se parece más la persona que me comparo?</p></details>
+<details><summary>Limpia tu feed (60 s)</summary><p>Pantalla grabada: se revisan las cuentas seguidas y se dejan de seguir las que generan malestar. Mensaje: tu feed es tuyo.</p></details>
+<details><summary>Lo que sí tengo (40 s)</summary><p>Alumnado de un instituto dice en una frase algo que valora de su día. Sin música dramática, solo voces reales.</p></details>
+</div>
+</section>
+
+<section id="talleres">
+<h2>Talleres en los institutos</h2>
+<p class="lead">Sesiones presenciales para tutorías, con la app como apoyo.</p>
+<div class="grid two">
+<div class="card"><h3 style="margin:0 0 6px">Detectives de filtros</h3><p style="margin:0" class="streak">50 min. Se analizan fotos editadas por grupos y se reconstruye el “antes”.</p></div>
+<div class="card"><h3 style="margin:0 0 6px">Mi feed, mis reglas</h3><p style="margin:0" class="streak">50 min. Cada persona revisa su tiempo de uso y decide qué cuentas dejar de seguir.</p></div>
+<div class="card"><h3 style="margin:0 0 6px">Lo que sí tenemos</h3><p style="margin:0" class="streak">50 min. Dinámica de gratitud y cierre con un compromiso semanal.</p></div>
+<div class="card"><h3 style="margin:0 0 6px">Foro con familias</h3><p style="margin:0" class="streak">60 min. Charla abierta para entender qué ven los jóvenes y cómo acompañarlos.</p></div>
+</div>
+</section>
+<footer>Detrás del filtro: campaña y app contra la comparación constante en redes sociales.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// comparador
+const cmp=$('cmp');$('rng').addEventListener('input',e=>cmp.style.setProperty('--p',e.target.value+'%'));
+const f=$('file');
+function aplica(){const a=+$('fs').value,b=+$('fb').value,c=+$('fc').value;$('fil').style.filter=`blur(${a*.025}px) brightness(${b}%) saturate(${c}%) contrast(${100-a*.15}%)`}
+f.onchange=()=>{const x=f.files[0];if(!x)return;$('im0').src=$('fil').src=URL.createObjectURL(x);cmp.classList.add('has');aplica()};
+['fs','fb','fc'].forEach(i=>$(i).oninput=aplica);
+// reto diario
+const retos=["Cuenta cuántas fotos que ves hoy parecen editadas.","Deja de seguir una cuenta que te haga sentir mal.","Sube una foto sin filtro, solo si te apetece.","Escribe tres cosas que sí tienes y valoras.","Pasa una hora sin móvil y apunta cómo te sientes.","Busca el “antes” de una foto famosa y compáralo.","Dile algo bonito a alguien, sin hablar de su aspecto.","Silencia las notificaciones de redes durante la comida.","Mira tu tiempo de pantalla de ayer y fija un límite de hoy.","Comparte con un amigo un truco para detectar ediciones.","Sal a pasear sin auriculares ni móvil.","Revisa tu feed: ¿cuántas cuentas te inspiran de verdad?","Haz una foto del día tal cual, sin retocar.","Anota qué te hizo compararte hoy y qué hiciste después."];
+const hoy=new Date(),clave=hoy.toISOString().slice(0,10);
+const dia=Math.floor((hoy-new Date(hoy.getFullYear(),0,0))/864e5);
+$('reto').textContent=retos[dia%retos.length];
+let st=store.get('ddf-racha',{ultimo:'',n:0});
+function pintaRacha(){const h=st.ultimo===clave;$('hecho').textContent=h?'Hecho hoy':'Marcar como hecho';$('hecho').classList.toggle('done',h);$('racha').textContent=st.n?`Racha: ${st.n} ${st.n===1?'día':'días'}`:'Empieza tu racha hoy.'}
+$('hecho').onclick=()=>{if(st.ultimo===clave)return;const ayer=new Date(hoy-864e5).toISOString().slice(0,10);st={ultimo:clave,n:st.ultimo===ayer?st.n+1:1};store.set('ddf-racha',st);pintaRacha()};
+pintaRacha();
+// cronómetro de uso
+let tm=store.get('ddf-tm',{d:clave,base:0,ini:null,lim:90});if(tm.d!==clave)tm={d:clave,base:0,ini:null,lim:tm.lim||90};
+$('lim').value=tm.lim;
+const sec=()=>Math.floor(tm.base+(tm.ini?(Date.now()-tm.ini)/1000:0));
+const fmt=s=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+function pintaT(){const s=sec(),l=(+$('lim').value||1)*60,p=Math.min(1,s/l);$('tdisp').textContent=fmt(s);$('ring').style.strokeDashoffset=326.7*(1-p);$('ring').classList.toggle('over',s>=l);$('tgo').textContent=tm.ini?'Pausar':(s?'Seguir':'Iniciar');$('tmsg').textContent=s>=l?'Has llegado a tu límite. Pausa y haz otra cosa.':(tm.ini?`Contando. Te quedan ${Math.ceil((l-s)/60)} min.`:`Límite de hoy: ${Math.round(l/60)} min.`)}
+function guarda(){tm.lim=$('lim').value;store.set('ddf-tm',tm)}
+$('tgo').onclick=()=>{if(tm.ini){tm.base=sec();tm.ini=null}else tm.ini=Date.now();guarda();pintaT()};
+$('treset').onclick=()=>{tm.base=0;tm.ini=null;guarda();pintaT()};
+$('lim').oninput=()=>{guarda();pintaT()};
+setInterval(pintaT,1000);pintaT();
+// listas
+function lista(id,key,items,toggle){const ul=$(id);ul.innerHTML='';if(!items.length){ul.innerHTML='<li><span class="streak">Aún no hay nada. Añade el primero.</span></li>';return}
+items.forEach((it,i)=>{const li=document.createElement('li');if(it.off)li.className='off';const s=document.createElement('span');s.textContent=it.t;const b=document.createElement('button');b.className='ghost';b.textContent=toggle?(it.off?'Deshacer':'Ya no la sigo'):'Borrar';b.onclick=()=>{if(toggle)it.off=!it.off;else items.splice(i,1);store.set(key,items);lista(id,key,items,toggle)};li.append(s,b);ul.append(li)})}
+let cu=store.get('ddf-c',[]),gr=store.get('ddf-g',[]);lista('cuentas','ddf-c',cu,true);lista('gratis','ddf-g',gr,false);
+$('addC').onclick=()=>{const v=$('cuenta').value.trim();if(!v)return;cu.push({t:v,off:false});$('cuenta').value='';store.set('ddf-c',cu);lista('cuentas','ddf-c',cu,true)};
+$('addG').onclick=()=>{const v=$('grat').value.trim();if(!v)return;gr.unshift({t:v});$('grat').value='';store.set('ddf-g',gr);lista('gratis','ddf-g',gr,false)};
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
